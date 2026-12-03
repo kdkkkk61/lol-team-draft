@@ -34,7 +34,9 @@ const wr = p => (isNum(p.games) && p.games > 0 && isNum(p.wins) ? pct(p.wins / p
 const posName = p => POS[p] || esc(p || '-');
 const tipQ = t => `<span class="q" tabindex="0" role="button" aria-label="설명" data-tip="${esc(t)}">?</span>`;
 const href = name => '#/p/' + encodeURIComponent(name);
-const allPros = () => D.groups.flatMap(g => g.pros.map(p => ({ ...p, group: g.label })));
+// 묶음 = 로스터(27 T1 · 26 T1 …) + 그 외. 한 선수가 여러 묶음에 든다(쵸비 · 룰러 등) → 선수 페이지엔 든 묶음을 모두 적는다
+const groupsOf = name => D.groups.filter(g => g.pros.some(x => x.name === name)).map(g => g.label).join(' · ');
+const allPros = () => D.groups.flatMap(g => g.pros.map(p => ({ ...p, group: groupsOf(p.name) })));
 
 // 초상화 — 실제 사이트(web/app.js portrait)와 같은 Data Dragon 주소. 못 받으면 이름 첫 글자
 function portrait(id) {
